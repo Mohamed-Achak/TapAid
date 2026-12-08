@@ -1,0 +1,6 @@
+{
+  "name": "TapAid",
+  "description": "TapAid AI-native mobile app and NFC/BLE safety bracelet companion with 30-second emergency confirmation, live family map, and autonomous AI clinical triage.",
+  "requestFramePermissions": ["bluetooth"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
