@@ -21,9 +21,9 @@ View your app in AI Studio: https://ai.studio/apps/82ada871-bbd4-4e7e-80bf-048d3
 
 ## CI/CD
 
-GitHub Actions runs on every push and on pull requests targeting `main`. The `CI and deploy` workflow installs the pinned dependencies with npm, runs the deterministic core unit tests (`npm test`), and builds the production app. A push to `main` deploys to Render after those checks pass.
+GitHub Actions runs on every push and on pull requests targeting `main`. The `CI` workflow installs the pinned dependencies with npm, runs the deterministic core unit tests (`npm test`), and builds the production app. Render is configured to deploy `main` only after its CI checks pass.
 
-To enable deployment, create a Render web service from `render.yaml`, then add its Deploy Hook URL as the `RENDER_DEPLOY_HOOK` repository secret in GitHub (`Settings` → `Secrets and variables` → `Actions`). The service exposes `/api/health` for its health check. Keep runtime API keys in Render environment settings, not in the repository.
+To enable hosted deployments, create a Render web service from `render.yaml` and connect the GitHub repository. The service exposes `/api/health` for its health check. Keep runtime API keys in Render environment settings, not in the repository.
 
 Run the tests locally with `npm test`. The test files are in `src/core/` and use Node's test/assert APIs through `tsx`.
 

@@ -1,4 +1,4 @@
-name: CI and deploy
+name: CI
 
 on:
   push:
@@ -27,15 +27,4 @@ jobs:
       - name: Build production app
         run: npm run build
 
-  deploy:
-    name: Deploy to Render
-    needs: verify
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    env:
-      RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
-    steps:
-      - name: Trigger Render deployment
-        if: env.RENDER_DEPLOY_HOOK != ''
-        run: curl --fail --silent --show-error --request POST "$RENDER_DEPLOY_HOOK"
 
